@@ -87,7 +87,7 @@ const status=document.getElementById("status");status.className="status";status.
 if(document.getElementById("age").value===""||document.getElementById("interest").value===""){status.className="status err";status.textContent=tr("profileError");return}
 if(Object.keys(assignments).length!==services.length||new Set(Object.values(assignments)).size<2){status.className="status err";status.textContent=tr("error");return}
 const payload={submittedAt:new Date().toISOString(),language:lang,age:document.getElementById("age").value,kpopInterest:document.getElementById("interest").value,groups:Array.from({length:groupCount},(_,g)=>({name:window.groupNames?.[g]||"",services:services.filter((s,i)=>assignments[i]===g).map(s=>s[0])})),assignments:Object.fromEntries(services.map((s,i)=>[s[0],assignments[i]+1]))};
-const endpoint="https://docs.google.com/spreadsheets/d/1tLx7X3dnXXlewQlRN09Pqgxk4V3gT_msDE6Q6HDJgiQ/edit?usp=sharing";
+const endpoint="https://script.google.com/macros/s/AKfycbw778QHmDUCAf5801NYj_93dyrSIMLs33ydShi0bUo3q4FHnugilOzgDW7Z9R-qzzRP/exec";
 if(!endpoint){status.className="status err";status.textContent=lang==="ja"?"送信先がまだ設定されていません。管理者がGoogle Apps ScriptのURLを設定する必要があります。":"제출 주소가 아직 설정되지 않았습니다. 관리자가 Google Apps Script URL을 설정해야 합니다.";return}
 try{await fetch(endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});document.querySelectorAll("button").forEach(b=>b.disabled=true);status.className="status ok";status.textContent=tr("success");}catch(e){status.className="status err";status.textContent=lang==="ja"?"送信できませんでした。通信環境を確認して再度お試しください。":"전송하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요."}
 };
