@@ -63,7 +63,7 @@ let lang="ja", groupCount=2, selected=null;
 const assignments={};
 function tr(k){return text[lang][k]}
 function setLang(){lang=document.getElementById("lang").value;document.documentElement.lang=lang;
-["title","intro","profileTitle","ageLabel","interestLabel","sortTitle","sortHint","groupTitle","groupHint","addGroup","removeGroup","submit"].forEach(id=>{let key={profileTitle:"profile",ageLabel:"age",interestLabel:"interest",sortTitle:"sort",sortHint:"hint",groupTitle:"group"}[id]||id;document.getElementById(id).textContent=tr(key)});
+["title","intro","profileTitle","ageLabel","interestLabel","sortTitle","sortHint","groupTitle","groupHint","addGroup","removeGroup","submit"].forEach(id=>{let key={profileTitle:"profile",ageLabel:"age",interestLabel:"interest",sortTitle:"sort",sortHint:"hint",groupTitle:"group",addGroup:"add",removeGroup:"remove"}[id]||id;document.getElementById(id).textContent=tr(key)});
 document.getElementById("age").innerHTML=lang==="ja"?'<option value="">選択してください</option><option>10代</option><option>20代</option><option>30代</option><option>40代以上</option>':'<option value="">선택해 주세요</option><option>10대</option><option>20대</option><option>30대</option><option>40대 이상</option>';
 document.getElementById("interest").innerHTML=lang==="ja"?'<option value="">選択してください</option><option>とても関心がある</option><option>やや関心がある</option><option>どちらともいえない</option><option>あまり関心がない</option><option>まったく関心がない</option>':'<option value="">선택해 주세요</option><option>매우 관심이 있다</option><option>약간 관심이 있다</option><option>보통이다</option><option>별로 관심이 없다</option><option>전혀 관심이 없다</option>';
 render();}
